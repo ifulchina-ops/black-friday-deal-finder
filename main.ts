@@ -17,7 +17,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -33,6 +33,19 @@ if (!existsSync(indexHtml) || !statSync(indexHtml).isFile()) {
 const shots = join(here, "screenshots");
 if (!existsSync(shots)) {
   throw new Error("DealHound: screenshots/ is missing — the judge needs the renders.");
+}
+const dataJs = join(here, "app", "data.js");
+if (!existsSync(dataJs) || !statSync(dataJs).isFile() || statSync(dataJs).size === 0) {
+  throw new Error("DealHound: app/data.js is missing or empty — no deals to show.");
+}
+const shotFiles = readdirSync(shots);
+if (shotFiles.length === 0) {
+  throw new Error("DealHound: screenshots/ is empty — the judge needs the renders.");
+}
+for (const shotFile of shotFiles) {
+  if (statSync(join(shots, shotFile)).size === 0) {
+    throw new Error(`DealHound: screenshots/${shotFile} is empty — a render failed.`);
+  }
 }
 
 mkdirSync(out, { recursive: true });
