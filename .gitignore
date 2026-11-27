@@ -1,0 +1,8 @@
+# Local tooling and outputs — not part of the entry.
+out/
+dealcheck.py
+dealcheck-results.json
+shots.py
+route-sweep.py
+debug-page.py
+builder-status.json
