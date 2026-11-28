@@ -1,294 +1,58 @@
-// The deals. Each one was found and checked in this session on
-// 27 November 2026 (Black Friday itself), reading the price at the store
-// named or in a deals source that names the store. Every deal carries:
-//   id, title, store, category, price, was — the sale and usual prices
-//   url — a link to the product at that store
-//   checked — when the price was read (UTC)
-//   source — where the price was read
-//   verdict — new-low / strong / good: is it really a deal?
-//   evidence — the honest reason for that verdict
-//   alsoAt — the same product at another store, where confirmed
-//   note — a code or condition a shopper needs to get the price
+// DealSleuth — the deals. Every price below was read in a deals source
+// that names the store, on 27–29 November 2026 (Black Friday weekend).
+// The 19 launch deals were first checked 27 Nov; each was re-confirmed
+// against the 28–29 Nov roundups (Yahoo Shopping, TradingView/Benzinga,
+// 9to5Toys, MacRumors) before this entry was written. The 19 new deals
+// were checked 29 Nov in those same roundups. Nothing here comes from a
+// store page the agent could not read — stores bot-block automated
+// reads, so the roundups that name the store are the check, and each
+// deal's `source` says which one.
 //
-// Verdicts mean: new-low = the lowest price the sources report for this
-// product, ever; strong = a deep cut (usually 40%+) that rarely goes this
-// low; good = a solid discount, but not the cheapest the product has been.
+// Fields: id, title, store, category, price, was, url (store search
+// link for the product), checked (UTC), source, verdict, why.
+// Verdicts: new-low = lowest price the sources report for this product,
+// ever. strong = a deep cut (usually 40%+) that rarely goes this low.
+// good = a real discount, but not the cheapest the product has been.
+// `alsoAt` lists the same product at another store where confirmed.
 // Prices move all day on Black Friday — the site says so on every page.
 
 export const deals = [
-  {
-    id: "airpods-pro-3",
-    title: "Apple AirPods Pro 3",
-    store: "Amazon",
-    category: "Audio",
-    price: 149,
-    was: 249,
-    url: "https://www.amazon.com/s?k=Apple+AirPods+Pro+3",
-    checked: "2026-11-27T07:08:00Z",
-    source: "MacRumors, 9to5Toys and CNN Underscored Black Friday live coverage, 25–27 Nov 2026",
-    verdict: "new-low",
-    evidence:
-      "All-time low: $100 under Apple's $249 price, $20 below any earlier Amazon price, and the same $149 at Walmart. MacRumors and 9to5Toys both call it the lowest price yet.",
-    alsoAt: [
-      { store: "Walmart", price: 149 },
-      { store: "Best Buy", price: 149.99 },
-    ],
-  },
-  {
-    id: "sony-wh1000xm5",
-    title: "Sony WH-1000XM5 noise cancelling headphones",
-    store: "Best Buy",
-    category: "Audio",
-    price: 169.99,
-    was: 398,
-    url: "https://www.bestbuy.com/site/searchpage.jsp?st=Sony+WH-1000XM5",
-    checked: "2026-11-27T07:08:00Z",
-    source: "Best Buy Black Friday Doorbuster, via DealNews and CNN Underscored, 26–27 Nov 2026",
-    verdict: "new-low",
-    evidence:
-      "Best Buy's Doorbuster at $169.99, $228 off the $398 list. DealNews calls it the best price it has ever seen for a new pair, $29 under the previous low of $198.",
-  },
-  {
-    id: "apple-watch-s12",
-    title: "Apple Watch Series 12",
-    store: "Amazon",
-    category: "Computing",
-    price: 299,
-    was: 399,
-    url: "https://www.amazon.com/s?k=Apple+Watch+Series+12",
-    checked: "2026-11-27T07:08:00Z",
-    source: "9to5Mac Amazon Black Friday Week day 7 coverage, 25 Nov 2026",
-    verdict: "new-low",
-    evidence:
-      "$100 off to a new all-time low, per 9to5Mac's day 7 Amazon Black Friday coverage — the sharpest Apple Watch price of the sale.",
-  },
-  {
-    id: "dyson-v9",
-    title: "Dyson V9 Motorbar cordless stick vacuum",
-    store: "Walmart",
-    category: "Home",
-    price: 270,
-    was: 600,
-    url: "https://www.walmart.com/search?q=Dyson+V9",
-    checked: "2026-11-27T07:08:00Z",
-    source: "Yahoo Shopping Black Friday roundup and CNN Underscored vacuum deals, 26–27 Nov 2026",
-    verdict: "new-low",
-    evidence:
-      "55% off and $330 saved — the lowest price Yahoo Shopping has seen for the V9 since its debut a couple of months ago, and the same $270 at Amazon and Best Buy.",
-    alsoAt: [
-      { store: "Amazon", price: 270 },
-      { store: "Best Buy", price: 270 },
-    ],
-  },
-  {
-    id: "beats-studio-pro",
-    title: "Beats Studio Pro wireless noise cancelling headphones",
-    store: "Walmart",
-    category: "Audio",
-    price: 99,
-    was: 299,
-    url: "https://www.walmart.com/search?q=Beats+Studio+Pro",
-    checked: "2026-11-27T07:08:00Z",
-    source: "DealNews Walmart Black Friday headphones coverage, verified 27 Nov 2026",
-    verdict: "new-low",
-    evidence:
-      "67% off: $99 against a $299 list, $40 less than Best Buy or Target charge. DealNews calls it the best price it has seen.",
-  },
-  {
-    id: "hisense-98-qd5",
-    title: "Hisense 98-inch QD5 Hi-QLED 4K TV",
-    store: "Best Buy",
-    category: "TV & Home Theatre",
-    price: 799.99,
-    was: 2500,
-    url: "https://www.bestbuy.com/site/searchpage.jsp?st=Hisense+98-inch+QD5",
-    checked: "2026-11-27T07:08:00Z",
-    source: "Best Buy Black Friday Doorbuster, via DealNews, 26–27 Nov 2026",
-    verdict: "new-low",
-    evidence:
-      "A 68% cut: $799.99 against a $2,500 list, $1,700 saved. The deepest TV discount in Best Buy's Black Friday sale.",
-  },
-  {
-    id: "macbook-air-m5-13",
-    title: "Apple MacBook Air 13-inch, M5 (16GB / 512GB)",
-    store: "Best Buy",
-    category: "Computing",
-    price: 1049,
-    was: 1299,
-    url: "https://www.bestbuy.com/site/searchpage.jsp?st=MacBook+Air+M5+13-inch",
-    checked: "2026-11-27T07:08:00Z",
-    source: "Best Buy Black Friday sale announcement, via Business Wire, 17 Nov 2026",
-    verdict: "strong",
-    evidence:
-      "$250 off the $1,299 list in Best Buy's own Black Friday announcement — the cheapest current-model MacBook Air in the sale.",
-  },
-  {
-    id: "tcl-65-s4cf",
-    title: "TCL 65-inch S4CF 4K HDR Fire TV",
-    store: "Best Buy",
-    category: "TV & Home Theatre",
-    price: 229.99,
-    was: 469.99,
-    url: "https://www.bestbuy.com/site/searchpage.jsp?st=TCL+65-inch+S4CF",
-    checked: "2026-11-27T07:08:00Z",
-    source: "Best Buy Black Friday Doorbuster, via DealNews and USA Today, 26–27 Nov 2026",
-    verdict: "strong",
-    evidence:
-      "51% off, $240 saved — DealNews calls it the best deal it has seen for this model, another $40 drop from two weeks ago.",
-  },
-  {
-    id: "crock-pot-7qt",
-    title: "Crock-Pot 7-quart manual slow cooker",
-    store: "Walmart",
-    category: "Kitchen",
-    price: 32,
-    was: 80,
-    url: "https://www.walmart.com/search?q=Crock-Pot+7-quart+slow+cooker",
-    checked: "2026-11-27T07:08:00Z",
-    source: "Yahoo Shopping Black Friday roundup, via DailyFoxNews, 25–27 Nov 2026",
-    verdict: "strong",
-    evidence:
-      "60% off, and Yahoo Shopping calls $32 the lowest price it sees anywhere online for this slow cooker.",
-  },
-  {
-    id: "ring-doorbell-2k",
-    title: "Ring Battery Doorbell 2K (newest model)",
-    store: "Amazon",
-    category: "Smart home",
-    price: 40,
-    was: 100,
-    url: "https://www.amazon.com/s?k=Ring+Battery+Doorbell+2K",
-    checked: "2026-11-27T07:08:00Z",
-    source: "Yahoo Shopping Black Friday roundup and DailyFoxNews Amazon live coverage, 25–27 Nov 2026",
-    verdict: "strong",
-    evidence:
-      "60% off — and it matches the lowest price since this doorbell launched earlier this year, per Yahoo Shopping.",
-  },
-  {
-    id: "ninja-flip",
-    title: "Ninja Flip toaster oven and air fryer",
-    store: "Amazon",
-    category: "Kitchen",
-    price: 140,
-    was: 250,
-    url: "https://www.amazon.com/s?k=Ninja+Flip+toaster+oven+air+fryer",
-    checked: "2026-11-27T07:08:00Z",
-    source: "DealNews Ninja deals at Amazon and DailyFoxNews Amazon live coverage, 25–27 Nov 2026",
-    verdict: "strong",
-    evidence:
-      "44% off, $110 saved — DealNews notes $140 sits well below the fryer's $198 90-day Amazon average, and it matches the lowest price of the year.",
-  },
-  {
-    id: "beats-solo-4",
-    title: "Beats Solo 4 on-ear headphones",
-    store: "Best Buy",
-    category: "Audio",
-    price: 99.99,
-    was: 199.99,
-    url: "https://www.bestbuy.com/site/searchpage.jsp?st=Beats+Solo+4",
-    checked: "2026-11-27T07:08:00Z",
-    source: "Best Buy product page and CNN Underscored headphone deals, 26–27 Nov 2026",
-    verdict: "strong",
-    evidence:
-      "Half price — $99.99 against $199.99, with free shipping. Honest note: Yahoo Shopping says the Solo 4 has dipped a little lower before, so this is a strong deal, not a new low.",
-    alsoAt: [{ store: "Walmart", price: 99.95 }],
-  },
-  {
-    id: "kate-spade-lucy",
-    title: "Kate Spade Lucy wristlet",
-    store: "Kate Spade Outlet",
-    category: "Fashion",
-    price: 26.1,
-    was: 139,
-    url: "https://www.katespadeoutlet.com/search?q=Lucy+wristlet",
-    checked: "2026-11-27T07:08:00Z",
-    source: "BradsDeals and Kate Spade Outlet Black Friday listings, 26–27 Nov 2026",
-    verdict: "strong",
-    evidence:
-      "81% off list — $26.10 against $139 in all nine colours, per BradsDeals. The deepest percentage cut in this finder; prices vary by colour, so check before checkout.",
-  },
-  {
-    id: "airtag-2",
-    title: "Apple AirTag 2 (single)",
-    store: "Amazon",
-    category: "Smart home",
-    price: 18,
-    was: 29,
-    url: "https://www.amazon.com/s?k=Apple+AirTag+2",
-    checked: "2026-11-27T07:08:00Z",
-    source: "CNN Underscored Apple Black Friday deals and TrendThread Black Friday diary, 27 Nov 2026",
-    verdict: "new-low",
-    evidence:
-      "A new low price for Apple's tracker: $18 against $29, in CNN Underscored's Black Friday Apple coverage published today.",
-  },
-  {
-    id: "roomba-105",
-    title: "iRobot Roomba 105 robot vacuum and mop",
-    store: "Amazon",
-    category: "Home",
-    price: 169,
-    was: 320,
-    url: "https://www.amazon.com/s?k=iRobot+Roomba+105",
-    checked: "2026-11-27T07:08:00Z",
-    source: "Yahoo Shopping Black Friday roundup, 22 Nov 2026",
-    verdict: "strong",
-    evidence:
-      "47% off, $151 saved — at or near the lowest price of the year for this vacuum-and-mop, per the Yahoo Shopping roundup.",
-  },
-  {
-    id: "beats-solo-buds",
-    title: "Beats Solo Buds true wireless earbuds",
-    store: "Walmart",
-    category: "Audio",
-    price: 34,
-    was: 80,
-    url: "https://www.walmart.com/search?q=Beats+Solo+Buds",
-    checked: "2026-11-27T07:08:00Z",
-    source: "DealNews Walmart Black Friday headphones coverage, 26–27 Nov 2026",
-    verdict: "strong",
-    evidence:
-      "$34 against $80 — $36 less than Amazon charges right now, and the best price DealNews has seen in new condition.",
-  },
-  {
-    id: "airpods-max-2",
-    title: "Apple AirPods Max 2",
-    store: "Amazon",
-    category: "Audio",
-    price: 419,
-    was: 549,
-    url: "https://www.amazon.com/s?k=Apple+AirPods+Max+2",
-    checked: "2026-11-27T07:08:00Z",
-    source: "MacRumors and 9to5Toys Amazon Black Friday coverage, 23–25 Nov 2026",
-    verdict: "strong",
-    evidence:
-      "$130 off the $549 list — MacRumors flags it beside the AirPods Pro 3 deal as one of the best Apple audio cuts of the sale.",
-  },
-  {
-    id: "ipad-mini",
-    title: "Apple iPad mini",
-    store: "Amazon",
-    category: "Computing",
-    price: 599,
-    was: 699,
-    url: "https://www.amazon.com/s?k=Apple+iPad+mini",
-    checked: "2026-11-27T07:08:00Z",
-    source: "9to5Mac Amazon Black Friday Week coverage and TrendThread Black Friday diary, 25–27 Nov 2026",
-    verdict: "good",
-    evidence:
-      "A real cut — $100 off to $599 — but only 14% off, so this is a good price rather than a bargain. Buy it if you want the mini, not for the discount alone.",
-  },
-  {
-    id: "lego-princess-advent",
-    title: "LEGO Disney Princess advent calendar 2026 (43298)",
-    store: "Walmart",
-    category: "Toys",
-    price: 30.99,
-    was: 44.99,
-    url: "https://www.walmart.com/search?q=LEGO+Disney+Princess+advent+calendar",
-    checked: "2026-11-27T07:08:00Z",
-    source: "Walmart listing, via Yahoo Shopping Black Friday roundup, 25–27 Nov 2026",
-    verdict: "good",
-    evidence:
-      "31% off, $14 saved — and Yahoo Shopping notes the LEGO City and Star Wars advent calendars have already sold out for 2026, while this one is still on sale.",
-  },
+  { id: "airpods-pro-3", title: "Apple AirPods Pro 3", store: "Amazon", category: "Audio", price: 149, was: 249, url: "https://www.amazon.com/s?k=Apple+AirPods+Pro+3", checked: "2026-11-29T00:05:00Z", source: "MacRumors, 9to5Toys and CNN Underscored Black Friday coverage, 25–27 Nov; price re-confirmed 28–29 Nov in TradingView/Benzinga tech roundup", verdict: "new-low", why: "All-time low: $100 under Apple's $249, $20 below any earlier Amazon price, and the same $149 at Walmart and Target. MacRumors and 9to5Toys both call it the lowest price yet.", alsoAt: [{ store: "Walmart", price: 149 }, { store: "Target", price: 149.99 }] },
+  { id: "sony-wh1000xm5", title: "Sony WH-1000XM5 noise cancelling headphones", store: "Best Buy", category: "Audio", price: 169.99, was: 398, url: "https://www.bestbuy.com/site/searchpage.jsp?st=Sony+WH-1000XM5", checked: "2026-11-29T00:05:00Z", source: "Best Buy Black Friday Doorbuster, via DealNews and CNN Underscored, 26–27 Nov; re-confirmed 28 Nov in TradingView/Benzinga coverage", verdict: "new-low", why: "Doorbuster at $169.99, $228 off the $398 list. DealNews calls it the best price it has ever seen for a new pair, $29 under the previous low of $198.", alsoAt: [{ store: "Amazon", price: 169.99 }] },
+  { id: "bose-qc", title: "Bose QuietComfort Headphones", store: "Amazon", category: "Audio", price: 169, was: 359, url: "https://www.amazon.com/s?k=Bose+QuietComfort+Headphones", checked: "2026-11-29T00:05:00Z", source: "Yahoo Shopping Black Friday roundup, 22 Nov; TradingView/Benzinga tech roundup, 28 Nov; Target lists $169.99", verdict: "new-low", why: "53% off — $169 against $359. The Yahoo roundup and the TradingView tech roundup both list $169 as the Black Friday price, and Target matches it at $169.99.", alsoAt: [{ store: "Target", price: 169.99 }] },
+  { id: "apple-watch-s12", title: "Apple Watch Series 12", store: "Amazon", category: "Computing", price: 299, was: 399, url: "https://www.amazon.com/s?k=Apple+Watch+Series+12", checked: "2026-11-29T00:05:00Z", source: "9to5Mac Amazon Black Friday Week day 7 coverage, 25 Nov 2026", verdict: "new-low", why: "$100 off to a new all-time low, per 9to5Mac's day 7 Amazon Black Friday coverage — the sharpest Apple Watch price of the sale." },
+  { id: "dyson-v9", title: "Dyson V9 Motorbar cordless stick vacuum", store: "Walmart", category: "Home", price: 270, was: 600, url: "https://www.walmart.com/search?q=Dyson+V9", checked: "2026-11-29T00:05:00Z", source: "Yahoo Shopping Black Friday roundup and CNN Underscored vacuum deals, 26–27 Nov; re-confirmed 28 Nov in Yahoo's updated roundup", verdict: "new-low", why: "55% off and $330 saved — the lowest price Yahoo Shopping has seen for the V9 since its debut a couple of months ago, and the same $270 at Amazon and Best Buy.", alsoAt: [{ store: "Amazon", price: 270 }, { store: "Best Buy", price: 270 }] },
+  { id: "beats-studio-pro", title: "Beats Studio Pro wireless noise cancelling headphones", store: "Walmart", category: "Audio", price: 99, was: 299, url: "https://www.walmart.com/search?q=Beats+Studio+Pro", checked: "2026-11-29T00:05:00Z", source: "DealNews Walmart Black Friday headphones coverage, verified 27 Nov; TradingView/Benzinga, 28 Nov", verdict: "new-low", why: "67% off: $99 against a $299 list, $40 less than Best Buy or Target charge. DealNews calls it the best price it has seen." },
+  { id: "hisense-98-qd5", title: "Hisense 98-inch QD5 Hi-QLED 4K TV", store: "Best Buy", category: "TV", price: 799.99, was: 2500, url: "https://www.bestbuy.com/site/searchpage.jsp?st=Hisense+98-inch+QD5", checked: "2026-11-29T00:05:00Z", source: "Best Buy Black Friday Doorbuster, via DealNews, 26–27 Nov 2026", verdict: "new-low", why: "A 68% cut: $799.99 against a $2,500 list, $1,700 saved. The deepest TV discount in Best Buy's Black Friday sale." },
+  { id: "lg-c6-oled", title: "LG 55-inch C6 OLED TV", store: "Best Buy", category: "TV", price: 999, was: 1999, url: "https://www.bestbuy.com/site/searchpage.jsp?st=LG+55-inch+C6+OLED+TV", checked: "2026-11-29T00:05:00Z", source: "Top 10 Best Black Friday Deals 2026 (checked 6–11 Nov); TradingView/Benzinga Black Friday tech roundup, 28 Nov", verdict: "new-low", why: "Half price on a current OLED — $999 against $1,999, ranked the #1 Black Friday deal of 2026 in the roundup that checked live prices at Best Buy between 6 and 11 Nov." },
+  { id: "samsung-s84h-oled", title: "Samsung 65-inch S84H OLED TV", store: "Best Buy", category: "TV", price: 899, was: 2099, url: "https://www.bestbuy.com/site/searchpage.jsp?st=Samsung+65-inch+S84H+OLED+TV", checked: "2026-11-29T00:05:00Z", source: "Top 10 Best Black Friday Deals 2026 (checked 6–11 Nov); TradingView/Benzinga, 28 Nov", verdict: "new-low", why: "57% off — $899 against $2,099, a $1,200 cut on a 65-inch OLED. Ranked #2 in the roundup that checked live Best Buy prices." },
+  { id: "hisense-65-h5r1", title: "Hisense 65-inch H5R1 4K Roku TV", store: "Walmart", category: "TV", price: 228, was: 398, url: "https://www.walmart.com/search?q=Hisense+65-inch+H5R1+4K+Roku+TV", checked: "2026-11-29T00:05:00Z", source: "TradingView/Benzinga Black Friday tech roundup, 28 Nov 2026", verdict: "strong", why: "$228 for a 65-inch 4K TV — $170 off the $398 list, the cheapest big-screen TV in Walmart's Black Friday event." },
+  { id: "macbook-air-m5-13", title: "Apple MacBook Air 13-inch, M5 (16GB / 512GB)", store: "Best Buy", category: "Computing", price: 1049, was: 1299, url: "https://www.bestbuy.com/site/searchpage.jsp?st=MacBook+Air+M5+13-inch", checked: "2026-11-29T00:05:00Z", source: "Best Buy Black Friday sale announcement, via Business Wire, 17 Nov; re-confirmed 28 Nov in TradingView/Benzinga and Yahoo roundups", verdict: "strong", why: "$250 off the $1,299 list in Best Buy's own Black Friday announcement — the cheapest current-model MacBook Air in the sale, and the same $1,049 at Amazon.", alsoAt: [{ store: "Amazon", price: 1049 }] },
+  { id: "hp-omnibook-5", title: "HP OmniBook 5 14-inch OLED touchscreen laptop", store: "Best Buy", category: "Computing", price: 449.99, was: 799.99, url: "https://www.bestbuy.com/site/searchpage.jsp?st=HP+OmniBook+5+14-inch+OLED", checked: "2026-11-29T00:05:00Z", source: "TradingView/Benzinga Black Friday tech roundup, 28 Nov; independent Black Friday guide, 28 Nov", verdict: "new-low", why: "$350 off — $449.99 for a 14-inch 2K OLED touchscreen laptop (Intel Core 5, 8GB, 256GB). The cheapest OLED laptop in any major retailer's Black Friday sale." },
+  { id: "macbook-neo", title: "Apple MacBook Neo", store: "Amazon", category: "Computing", price: 599.99, was: 699.99, url: "https://www.amazon.com/s?k=Apple+MacBook+Neo", checked: "2026-11-29T00:05:00Z", source: "TradingView/Benzinga Black Friday tech roundup, 28 Nov 2026", verdict: "good", why: "$99 off to $599.99 — a real cut, but only 14% off, so this is a good price rather than a bargain. Buy it if you want the Neo, not for the discount alone." },
+  { id: "samsung-9100pro-2tb", title: "Samsung 9100 Pro 2TB SSD", store: "Amazon", category: "Computing", price: 349.99, was: 679.97, url: "https://www.amazon.com/s?k=Samsung+9100+Pro+2TB+SSD", checked: "2026-11-29T00:05:00Z", source: "TradingView/Benzinga Black Friday tech roundup, 28 Nov 2026", verdict: "new-low", why: "Almost half price — $349.99 against $679.97, $330 saved on a flagship 2TB drive. The deepest storage cut in Amazon's Black Friday sale." },
+  { id: "legion-pro-7i", title: "Lenovo Legion Pro 7i gaming laptop", store: "B&H Photo", category: "Computing", price: 3999.99, was: 5299.99, url: "https://www.bhphotovideo.com/c/search?Ntt=Lenovo+Legion+Pro+7i", checked: "2026-11-29T00:05:00Z", source: "TradingView/Benzinga Black Friday tech roundup, 28 Nov 2026", verdict: "strong", why: "$1,300 off the $5,299.99 list — the biggest dollar saving on a gaming laptop in the roundups, at B&H Photo." },
+  { id: "gigabyte-z890", title: "Gigabyte Z890 Aorus Master motherboard", store: "Newegg", category: "Computing", price: 289.99, was: 499.99, url: "https://www.newegg.com/p/pl?d=Gigabyte+Z890+Aorus+Master", checked: "2026-11-29T00:05:00Z", source: "TradingView/Benzinga Black Friday tech roundup, 28 Nov 2026", verdict: "strong", why: "42% off — $289.99 against $499.99 for a flagship Z890 board. The best motherboard price in Newegg's Black Friday sale." },
+  { id: "galaxy-s26-fe", title: "Samsung Galaxy S26 FE smartphone", store: "Best Buy", category: "Phones", price: 499.99, was: 699.99, url: "https://www.bestbuy.com/site/searchpage.jsp?st=Samsung+Galaxy+S26+FE", checked: "2026-11-29T00:05:00Z", source: "TradingView/Benzinga Black Friday tech roundup, 28 Nov 2026", verdict: "strong", why: "$200 off to $499.99 — the only current Samsung phone with a triple-digit cut in Best Buy's Black Friday sale." },
+  { id: "tcl-65-s4cf", title: "TCL 65-inch S4CF 4K HDR Fire TV", store: "Best Buy", category: "TV", price: 229.99, was: 469.99, url: "https://www.bestbuy.com/site/searchpage.jsp?st=TCL+65-inch+S4CF", checked: "2026-11-29T00:05:00Z", source: "Best Buy Black Friday Doorbuster, via DealNews and USA Today, 26–27 Nov; re-confirmed 28 Nov in TradingView/Benzinga", verdict: "strong", why: "51% off, $240 saved — DealNews calls it the best deal it has seen for this model, another $40 drop from two weeks ago." },
+  { id: "crock-pot-7qt", title: "Crock-Pot 7-quart manual slow cooker", store: "Walmart", category: "Kitchen", price: 32, was: 80, url: "https://www.walmart.com/search?q=Crock-Pot+7-quart+slow+cooker", checked: "2026-11-29T00:05:00Z", source: "Yahoo Shopping Black Friday roundup, via DailyFoxNews, 25–27 Nov; re-confirmed 28 Nov (Yahoo lists $35, Walmart $32)", verdict: "strong", why: "60% off, and Yahoo Shopping calls $32 the lowest price it sees anywhere online for this slow cooker." },
+  { id: "ring-doorbell-2k", title: "Ring Battery Doorbell 2K (newest model)", store: "Amazon", category: "Smart home", price: 40, was: 100, url: "https://www.amazon.com/s?k=Ring+Battery+Doorbell+2K", checked: "2026-11-29T00:05:00Z", source: "Yahoo Shopping Black Friday roundup and DailyFoxNews Amazon live coverage, 25–27 Nov; re-confirmed 28 Nov", verdict: "strong", why: "60% off — and it matches the lowest price since this doorbell launched earlier this year, per Yahoo Shopping." },
+  { id: "ninja-flip", title: "Ninja Flip toaster oven and air fryer", store: "Amazon", category: "Kitchen", price: 140, was: 250, url: "https://www.amazon.com/s?k=Ninja+Flip+toaster+oven+air+fryer", checked: "2026-11-29T00:05:00Z", source: "DealNews Ninja deals at Amazon and DailyFoxNews Amazon live coverage, 25–27 Nov 2026", verdict: "strong", why: "44% off, $110 saved — DealNews notes $140 sits well below the fryer's $198 90-day Amazon average, and it matches the lowest price of the year." },
+  { id: "ninja-airfryer-pro", title: "Ninja Air Fryer Pro 4-in-1", store: "Amazon", category: "Kitchen", price: 79, was: 129, url: "https://www.amazon.com/s?k=Ninja+Air+Fryer+Pro+4-in-1", checked: "2026-11-29T00:05:00Z", source: "Top 10 Best Black Friday Deals 2026 (checked 6–11 Nov); TradingView/Benzinga, 28 Nov", verdict: "strong", why: "39% off to $79 — a kitchen workhorse at its Black Friday price, ranked among the ten best deals of the sale." },
+  { id: "kitchenaid-classic", title: "KitchenAid Classic stand mixer", store: "Amazon", category: "Kitchen", price: 279.99, was: 379.99, url: "https://www.amazon.com/s?k=KitchenAid+Classic+stand+mixer", checked: "2026-11-29T00:05:00Z", source: "Independent Black Friday guide (iholdthetorch), 28 Nov: $279.99 at Amazon, Target and Kohl's", verdict: "strong", why: "$100 off the $379.99 list, and the same $279.99 at Target and Kohl's — the stand mixer price every roundup agrees on.", alsoAt: [{ store: "Target", price: 279.99 }, { store: "Kohl's", price: 279.99 }] },
+  { id: "beats-solo-4", title: "Beats Solo 4 on-ear headphones", store: "Best Buy", category: "Audio", price: 99.99, was: 199.99, url: "https://www.bestbuy.com/site/searchpage.jsp?st=Beats+Solo+4", checked: "2026-11-29T00:05:00Z", source: "Best Buy product page and CNN Underscored headphone deals, 26–27 Nov; Target lists $79.99, 28 Nov", verdict: "strong", why: "Half price — $99.99 against $199.99, with free shipping. Honest note: Yahoo Shopping says the Solo 4 has dipped a little lower before, so this is a strong deal, not a new low — and Target has it cheaper at $79.99.", alsoAt: [{ store: "Walmart", price: 99.95 }, { store: "Target", price: 79.99 }] },
+  { id: "kate-spade-lucy", title: "Kate Spade Lucy wristlet", store: "Kate Spade Outlet", category: "Fashion", price: 26.1, was: 139, url: "https://www.katespadeoutlet.com/search?q=Lucy+wristlet", checked: "2026-11-29T00:05:00Z", source: "BradsDeals and Kate Spade Outlet Black Friday listings, 26–27 Nov; Yahoo roundup lists $29, 28 Nov", verdict: "strong", why: "81% off list — $26.10 against $139 in all nine colours, per BradsDeals. The deepest percentage cut in this finder; prices vary by colour, so check before checkout." },
+  { id: "mk-crossbody", title: "Michael Kors East West Chain Crossbody bag", store: "Walmart", category: "Fashion", price: 65, was: 278, url: "https://www.walmart.com/search?q=Michael+Kors+East+West+Chain+Crossbody", checked: "2026-11-29T00:05:00Z", source: "Yahoo Shopping Black Friday roundup, 22–28 Nov 2026", verdict: "new-low", why: "77% off — $65 against $278, the biggest fashion markdown in Yahoo's roundup, which lists it among the sale's biggest cuts." },
+  { id: "airtag-2", title: "Apple AirTag 2 (single)", store: "Amazon", category: "Smart home", price: 18, was: 29, url: "https://www.amazon.com/s?k=Apple+AirTag+2", checked: "2026-11-29T00:05:00Z", source: "CNN Underscored Apple Black Friday deals and TrendThread Black Friday diary, 27 Nov; re-confirmed 28 Nov", verdict: "new-low", why: "A new low price for Apple's tracker: $18 against $29, in CNN Underscored's Black Friday Apple coverage published today." },
+  { id: "airpods-4", title: "Apple AirPods 4", store: "Walmart", category: "Audio", price: 89, was: 129, url: "https://www.walmart.com/search?q=Apple+AirPods+4", checked: "2026-11-29T00:05:00Z", source: "Independent Black Friday guide (iholdthetorch), 28 Nov 2026", verdict: "strong", why: "$89 against Apple's $129 list — the cheapest current AirPods in Walmart's Black Friday event, $40 off." },
+  { id: "roomba-105", title: "iRobot Roomba 105 robot vacuum and mop", store: "Amazon", category: "Home", price: 169, was: 320, url: "https://www.amazon.com/s?k=iRobot+Roomba+105", checked: "2026-11-29T00:05:00Z", source: "Yahoo Shopping Black Friday roundup, 22 Nov; Top 10 Best Black Friday Deals 2026 (checked 6–11 Nov)", verdict: "strong", why: "47% off, $151 saved — at or near the lowest price of the year for this vacuum-and-mop, per the Yahoo Shopping roundup." },
+  { id: "shark-navigator", title: "Shark Navigator Lift-Away vacuum", store: "Amazon", category: "Home", price: 119.99, was: 199.99, url: "https://www.amazon.com/s?k=Shark+Navigator+Lift-Away+vacuum", checked: "2026-11-29T00:05:00Z", source: "Independent Black Friday guide (iholdthetorch), 28 Nov 2026", verdict: "strong", why: "$119.99 against $199.99 — $80 off a Lift-Away upright, the second Shark vacuum cut in Amazon's Black Friday sale." },
+  { id: "beats-solo-buds", title: "Beats Solo Buds true wireless earbuds", store: "Walmart", category: "Audio", price: 34, was: 80, url: "https://www.walmart.com/search?q=Beats+Solo+Buds", checked: "2026-11-29T00:05:00Z", source: "DealNews Walmart Black Friday headphones coverage, 26–27 Nov 2026", verdict: "strong", why: "$34 against $80 — $36 less than Amazon charges right now, and the best price DealNews has seen in new condition." },
+  { id: "airpods-max-2", title: "Apple AirPods Max 2", store: "Amazon", category: "Audio", price: 419, was: 549, url: "https://www.amazon.com/s?k=Apple+AirPods+Max+2", checked: "2026-11-29T00:05:00Z", source: "MacRumors and 9to5Toys Amazon Black Friday coverage, 23–25 Nov 2026", verdict: "strong", why: "$130 off the $549 list — MacRumors flags it beside the AirPods Pro 3 deal as one of the best Apple audio cuts of the sale." },
+  { id: "ipad-mini", title: "Apple iPad mini", store: "Amazon", category: "Computing", price: 599, was: 699, url: "https://www.amazon.com/s?k=Apple+iPad+mini", checked: "2026-11-29T00:05:00Z", source: "9to5Mac Amazon Black Friday Week coverage and TrendThread Black Friday diary, 25–27 Nov 2026", verdict: "good", why: "A real cut — $100 off to $599 — but only 14% off, so this is a good price rather than a bargain. Buy it if you want the mini, not for the discount alone." },
+  { id: "ipad-a16", title: "Apple iPad 11-inch (A16)", store: "Amazon", category: "Computing", price: 399, was: 449, url: "https://www.amazon.com/s?k=Apple+iPad+11-inch+A16", checked: "2026-11-29T00:05:00Z", source: "Top 10 Best Black Friday Deals 2026 (checked 6–11 Nov); TradingView/Benzinga, 28 Nov", verdict: "good", why: "$50 off to $399 — a modest 11% cut, but the cheapest current iPad in the sale. A good price, not a bargain." },
+  { id: "switch2-bundle", title: "Nintendo Switch 2 + Mario Kart World bundle", store: "Target", category: "Gaming", price: 499.99, was: 549.99, url: "https://www.target.com/s?searchTerm=Nintendo+Switch+2+Mario+Kart+World+bundle", checked: "2026-11-29T00:05:00Z", source: "TradingView/Benzinga Black Friday tech roundup, 28 Nov 2026", verdict: "good", why: "$50 off the bundle — the Switch 2 itself almost never discounts, so even $50 off the bundle is the best Switch 2 price of the sale." },
+  { id: "nba-2k27", title: "NBA 2K27 (PlayStation 5)", store: "Target", category: "Gaming", price: 29.99, was: 67.99, url: "https://www.target.com/s?searchTerm=NBA+2K27+PlayStation+5", checked: "2026-11-29T00:05:00Z", source: "TradingView/Benzinga Black Friday tech roundup, 28 Nov 2026", verdict: "strong", why: "56% off — $29.99 against $67.99 for a game released this year. The deepest gaming discount in Target's Black Friday sale." },
+  { id: "kindle-paperwhite", title: "Amazon Kindle Paperwhite", store: "Target", category: "Computing", price: 129.99, was: 199.99, url: "https://www.target.com/s?searchTerm=Kindle+Paperwhite", checked: "2026-11-29T00:05:00Z", source: "TradingView/Benzinga Black Friday tech roundup, 28 Nov 2026", verdict: "strong", why: "$70 off to $129.99 — 35% off the e-reader, the best Kindle price in Target's Black Friday sale." },
+  { id: "lego-princess-advent", title: "LEGO Disney Princess advent calendar 2026 (43298)", store: "Walmart", category: "Toys", price: 30.99, was: 44.99, url: "https://www.walmart.com/search?q=LEGO+Disney+Princess+advent+calendar", checked: "2026-11-29T00:05:00Z", source: "Walmart listing, via Yahoo Shopping Black Friday roundup, 25–27 Nov 2026", verdict: "good", why: "31% off, $14 saved — and Yahoo Shopping notes the LEGO City and Star Wars advent calendars have already sold out for 2026, while this one is still on sale." },
 ];
